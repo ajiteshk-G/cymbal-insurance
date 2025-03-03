@@ -1,0 +1,8 @@
+
+import streamlit as st
+st.set_page_config(page_title="Future Of Insurance",  page_icon=":telephone_receiver:", layout="wide")
+HORIZONTAL_RED = "images/cymbal-logo.png"
+st.sidebar.image(HORIZONTAL_RED)
+colors = ["#4285F4", "#EA4335", "#FBBC05", "#34A853"]
+
+st.image(image="images/home.png")
