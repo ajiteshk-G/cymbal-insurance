@@ -18,7 +18,7 @@ def format_markdown_json(json_string):
 
 client = genai.Client(
     vertexai=True,
-    project="ccinsights3",
+    project="mb-poc-352009",
     location="us-central1"
 )
 
@@ -179,18 +179,18 @@ def creds_entered():
         else:
             st.error("Invalid Username/Password.")
 
-def authenticate_user():
-    if "authenticated" not in st.session_state:
-        st.text_input(label="Username:", value="", key="user", on_change=creds_entered)
-        st.text_input(label="Password", value="", key="passwd", type="password", on_change=creds_entered)
-        return False
-    else:
-        if st.session_state["authenticated"]:
-            return True
-        else:
-            st.text_input(label="Username:", value="", key="user", on_change=creds_entered)
-            st.text_input(label="Password:", value="", key="passwd", type="password", on_change=creds_entered)
-            return False
+# def authenticate_user():
+#     if "authenticated" not in st.session_state:
+#         st.text_input(label="Username:", value="", key="user", on_change=creds_entered)
+#         st.text_input(label="Password", value="", key="passwd", type="password", on_change=creds_entered)
+#         return False
+#     else:
+#         if st.session_state["authenticated"]:
+#             return True
+#         else:
+#             st.text_input(label="Username:", value="", key="user", on_change=creds_entered)
+#             st.text_input(label="Password:", value="", key="passwd", type="password", on_change=creds_entered)
+#             return False
 
 def upload_to_gcs(uploaded_file, bucket_name, destination_blob_name):
     """Uploads a file to the Google Cloud Storage bucket."""
@@ -219,7 +219,7 @@ def download_file_from_gcs(bucket_name, source_blob_name, destination_file_name)
         st.error(f"Error downloading file: {e}")
 
 def main():
-    if authenticate_user():
+    #if authenticate_user():
         st.markdown("<h2 style='color: red;'>Competitor Policy Analysis</h2>", unsafe_allow_html=True)
 
         logo_image = Image.open("images/cymbal-logo.png")
